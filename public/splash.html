@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>SNAG & SAVE</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: white;
+
+  background: radial-gradient(circle at 30% 20%, #0c1f3f, #02060f 70%);
+}
+
+/* ===== BACKGROUND GLOW ===== */
+.bg-glow {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(212,175,55,0.15), transparent 70%);
+  filter: blur(80px);
+  animation: floatGlow 6s ease-in-out infinite;
+}
+
+@keyframes floatGlow {
+  0% { transform: translate(0,0); }
+  50% { transform: translate(40px, -30px); }
+  100% { transform: translate(0,0); }
+}
+
+/* ===== CONTAINER ===== */
+.container {
+  position: relative;
+  text-align: center;
+  z-index: 2;
+  width: 420px;
+}
+
+/* ===== LOGO ===== */
+.logo-box {
+  width: 110px;
+  height: 110px;
+  border-radius: 22px;
+  margin: 0 auto 20px;
+  background: linear-gradient(135deg, #0f172a, #020617);
+  border: 2px solid #d4af37;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 40px rgba(212,175,55,0.25);
+  animation: pulse 2s infinite;
+}
+
+.logo-text {
+  font-size: 26px;
+  font-weight: 900;
+  color: #d4af37;
+  letter-spacing: 2px;
+}
+
+/* ===== TITLE ===== */
+h1 {
+  margin: 0;
+  font-size: 26px;
+  letter-spacing: 3px;
+}
+
+.subtitle {
+  margin-top: 6px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,0.6);
+}
+
+/* ===== STATUS ===== */
+.status {
+  margin-top: 25px;
+  font-size: 13px;
+  color: #d4af37;
+  letter-spacing: 1px;
+}
+
+/* ===== PROGRESS BAR ===== */
+.loader {
+  margin-top: 18px;
+  width: 100%;
+  height: 6px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #d4af37, #facc15);
+  border-radius: 999px;
+  animation: load 3s ease forwards;
+}
+
+/* ===== VERSION ===== */
+.version {
+  position: absolute;
+  bottom: 30px;
+  font-size: 11px;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 1px;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes load {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg-glow"></div>
+
+<div class="container">
+
+  <div class="logo-box">
+    <div class="logo-text">S&S</div>
+  </div>
+
+  <h1>SNAG & SAVE</h1>
+  <div class="subtitle">INSPECTION SUITE</div>
+
+  <div class="status" id="status">Starting system...</div>
+
+  <div class="loader">
+    <div class="bar"></div>
+  </div>
+
+</div>
+
+<div class="version">Loading professional inspection engine...</div>
+
+<script>
+const steps = [
+  "Starting system...",
+  "Loading NHQB engine...",
+  "Preparing inspection modules...",
+  "Loading projects...",
+  "Finalising..."
+];
+
+let i = 0;
+
+setInterval(() => {
+  if (i < steps.length) {
+    document.getElementById("status").innerText = steps[i];
+    i++;
+  }
+}, 650);
+</script>
+
+</body>
+</html>

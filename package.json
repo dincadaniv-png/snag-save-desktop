@@ -1,0 +1,77 @@
+{
+  "name": "snag-save-desktop",
+  "productName": "SNAG & SAVE Inspection Suite",
+  "version": "1.0.8",
+  "description": "Professional NHQB snagging inspection software",
+  "author": "SNAG & SAVE",
+  "main": "electron/main.cjs",
+  "private": true,
+
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "electron": "electron .",
+    "dist": "npm run build && electron-builder",
+    "publish": "npm run build && electron-builder --publish always"
+  },
+
+  "dependencies": {
+    "electron-log": "^5.4.3",
+    "electron-updater": "^6.8.3",
+    "jspdf": "^2.5.1",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.0.0",
+    "electron": "^28.3.3",
+    "electron-builder": "^24.13.3",
+    "vite": "^5.0.0"
+  },
+
+  "build": {
+    "appId": "com.snagsave.inspectionsuite",
+    "productName": "SNAG & SAVE Inspection Suite",
+
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "SNAGANDSAVE",
+        "repo": "snag-save-desktop"
+      }
+    ],
+
+    "directories": {
+      "output": "release",
+      "buildResources": "resources"
+    },
+
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "resources/icon.ico"
+    },
+
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "SNAG & SAVE Inspection Suite",
+      "uninstallDisplayName": "SNAG & SAVE Inspection Suite"
+    }
+  }
+}
