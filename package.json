@@ -1,7 +1,7 @@
 {
   "name": "snag-save-desktop",
   "productName": "SNAG & SAVE Inspection Suite",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "description": "Professional NHQB snagging inspection software",
   "author": "SNAG & SAVE",
   "main": "electron/main.cjs",
@@ -37,7 +37,7 @@
     "publish": [
       {
         "provider": "github",
-        "owner": "SNAGANDSAVE",
+        "owner": "dincadaniv-png",
         "repo": "snag-save-desktop"
       }
     ],
